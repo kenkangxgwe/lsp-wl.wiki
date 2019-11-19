@@ -13,11 +13,8 @@ Tested under Linux. Not work for Windows, because it seems that `lsp-mode` doesn
 
 (lsp-register-client
  (make-lsp-client :language-id 'wolfram
-                  :new-connection (;; lsp-tcp-connection
-                                   lsp-tcp-server-command
-                                   ;; (lambda () message)
+                  :new-connection (lsp-tcp-server-command
                                    (lambda (port)
-                                     ;; print
                                      `("wolfram.exe"
                                        "-script"
                                        "path/to/lsp-wl/init.wls"
