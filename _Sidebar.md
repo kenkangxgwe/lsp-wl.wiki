@@ -1,0 +1,7 @@
+- [Editor Support](#editor-support)
+  - [Visual Studio Code](#visual-studio-code)
+  - [GNU Emacs](#gnu-emacs)
+  - [(Neo)vim](#neovim)
+- [Troubleshooting](#troubleshooting)
+  - [Dependency Issue](#dependency-issue)
+  - [Cannot start w/ Mathematica 11.2](#cannot-start-w-mathematica-112)
