@@ -1,3 +1,39 @@
+# Editor Support
+
+## Visual Studio Code
+
+Get the Extension from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lsp-wl.lsp-wl-client)
+
+## Gnu Emacs
+
+Tested under Linux. Not work for Windows, because it seems that `lsp-mode` doesn't support socket for Windows.
+
+``` elisp
+(add-to-list 'lsp-language-id-configuration '(wolfram-mode . "Mathematica"))
+
+(lsp-register-client
+ (make-lsp-client :language-id 'wolfram
+                  :new-connection (;; lsp-tcp-connection
+                                   lsp-tcp-server-command
+                                   ;; (lambda () message)
+                                   (lambda (port)
+                                     ;; print
+                                     `("wolfram.exe"
+                                       "-script"
+                                       "path/to/lsp-wl/init.wls"
+                                       ,(concat
+                                         "--socket="
+                                         (number-to-string port)
+                                         ))))
+                  :major-modes '(wolfram-mode)
+                  :server-id 'lsp-wl
+                  ))
+```
+
+## (Neo)vim
+
+Use [coc.nvim](https://github.com/neoclide/coc.nvim) together with [coc-lsp-wl](https://github.com/voldikss/coc-lsp-wl).
+
 # Troubleshooting
 
 ## Dependency Issue
