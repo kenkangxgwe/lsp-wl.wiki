@@ -4,7 +4,7 @@
 
 Get the Extension from [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=lsp-wl.lsp-wl-client)
 
-## Gnu Emacs
+## GNU Emacs
 
 Tested under Linux. Not work for Windows, because it seems that `lsp-mode` doesn't support socket for Windows.
 
