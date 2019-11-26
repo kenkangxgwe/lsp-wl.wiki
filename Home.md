@@ -33,6 +33,26 @@ Use [coc.nvim](https://github.com/neoclide/coc.nvim) together with [coc-lsp-wl](
 
 # Troubleshooting
 
+## Enable Logging
+
+To reveal the internal debug and kernel message, change `info` to `debug` at 
+https://github.com/kenkangxgwe/lsp-wl/blob/master/init.wls#L175 or similar places if you check out other branches.
+It reads:
+``` mathematica
+    loglevel = ArgumentValue["--log"|"-l", Alternatives @@ LoggingLevels]
+        // Replace[_Missing -> "debug"];
+```
+You can see the logging message in the output console of the editor. You may also dump it to a file.
+Uncomment https://github.com/kenkangxgwe/lsp-wl/blob/master/init.wls#L181 or places similar in other branches,
+so it reads:
+``` mathematica
+    logstreams = {
+        OpenWrite[WolframLanguageServer`RootDirectory <> "wlserver.log"],
+        First @ Streams["stderr"]
+    };
+```
+It will be saved to `path/to/lsp-wl/wlserver.log`.
+
 ## Dependency Issue
 
 The server depends on @brenton's `AST`and `Lint` paclet, which can be install in Mathematica / Wolfram Kernel using the following command.
