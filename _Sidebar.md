@@ -3,5 +3,6 @@
   - [GNU Emacs](#gnu-emacs)
   - [(Neo)vim](#neovim)
 - [Troubleshooting](#troubleshooting)
+  - [Enable Logging](#enable-logging)
   - [Dependency Issue](#dependency-issue)
   - [Cannot start w/ Mathematica 11.2](#cannot-start-w-mathematica-112)
