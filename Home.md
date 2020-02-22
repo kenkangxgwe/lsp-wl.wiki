@@ -69,6 +69,6 @@ You may also refer to [@wuyudi's article](https://zhuanlan.zhihu.com/p/88607694)
 
 ## Cannot start w/ Mathematica 11.2
 
-* The `Curry` issue has been resolved in 0.2.1. Meanwhile, I figured out that Curry is not so efficient as lambda function.
+* The `Curry` issue has been resolved in 0.2.1. Meanwhile, I figured out that `Curry` is not so efficient as lambda function, so I started to transform them back into `Function`.
 
   ~Mathematica 11.2 doesn't have `Curry` function, so far, you just need to checkout the `develop` branch, where I implemented my own `MyCurry` function.~
