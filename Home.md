@@ -53,22 +53,12 @@ so it reads:
 ```
 It will be saved to `path/to/lsp-wl/wlserver.log`.
 
-## Dependency Issue
-
-The server depends on @brenton's `AST`and `Lint` paclet, which can be install in Mathematica / Wolfram Kernel using the following command.
-``` mathematica
-PacletInstall[{"AST", <version_number>}, "UpdateSites" -> True]
-PacletInstall[{"Lint", <version_number>}, "UpdateSites" -> True]
-```
-But sometimes if the `<version_numver>` is not the latest one, it will fail. The reason I explicitly specify the version number here is trying to keep the dependency in a stable and consistent version with the server. But seems that the Wolfram Paclet Server doesn't save all the previous versions. So use this instead.
-``` mathematica
-PacletInstall["AST", "UpdateSites" -> True]
-PacletInstall["Lint", "UpdateSites" -> True]
-```
-You may also refer to [@wuyudi's article](https://zhuanlan.zhihu.com/p/88607694) (in Chinese).
-
 ## Cannot start w/ Mathematica 11.2
 
-* The `Curry` issue has been resolved in 0.2.1. Meanwhile, I figured out that `Curry` is not so efficient as lambda function, so I started to transform them back into `Function`.
+The `Curry` issue has been resolved in 0.2.1. If it still happens, please file an issue.
+
+* `Curry`s has been replaced by lambda expressions project-widely.
+ 
+  ~Meanwhile, I figured out that `Curry` is not so efficient as the lambda function, so I started to transform them back into `Function`.~
 
   ~Mathematica 11.2 doesn't have `Curry` function, so far, you just need to checkout the `develop` branch, where I implemented my own `MyCurry` function.~
