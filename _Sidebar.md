@@ -7,4 +7,4 @@
   - [Dependency Issue](#dependency-issue)
   - [Cannot start w/ Mathematica 11.2](#cannot-start-w-mathematica-112)
 - [Related Posts](#related-posts)
-  - [Chinese](#chinese)
+  - [Chinese](#中文)
