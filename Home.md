@@ -64,6 +64,6 @@ The `Curry` issue has been resolved in 0.2.1. If it still happens, please file a
   ~Mathematica 11.2 doesn't have `Curry` function, so far, you just need to checkout the `develop` branch, where I implemented my own `MyCurry` function.~
 
 # Related Posts
-## 中文 Chinese
+## 中文
 - [适用于主流编辑器的 Wolfram Language Server 登场](https://zhuanlan.zhihu.com/p/74921013)
 - [【Wolfram 中国虚拟技术大会】适用于主流编辑器的 Wolfram 语言开发环境](https://www.bilibili.com/video/BV1qD4y1R7jV)
