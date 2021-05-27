@@ -40,13 +40,14 @@ Mathematica 12.3 shipped with a new ZeroMQLink paclet version 1.2.0 which was fo
 
 * Disable the auto-updated paclet, if it already exists for your version
 ```mathematica
+PacletDisable["ZeroMQLink" -> "1.2.0"]
 PacletDisable["ZeroMQLink" -> "1.2.1"]
 ```
 
-* If your version is less than 12.2, then you are good to go.  
+* If your version is less than 12.3, then you are good to go.  
 If you are on 12.3, install the old stable version for ZeroMQLink (version 1.1.22) from the official paclet server.
 ```mathematica
-PacletInstall["ZeroMQLink" -> "1.1.22"]
+PacletInstall["ZeroMQLink" -> "1.1.22", ForceVersionInstall -> True]
 ```
 
 The TCP connection issue should be resolved. I will keep updating the tips here if there's a newer working version available, so Please remember to come back occasionally.
