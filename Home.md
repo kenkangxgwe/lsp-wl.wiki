@@ -60,14 +60,14 @@ The path is `$InstallationDirectory\SystemFiles\Kernel\TextResources\$Language\U
 ## Enable Logging
 
 To reveal the internal debug and kernel message, change `info` to `debug` at 
-https://github.com/kenkangxgwe/lsp-wl/blob/master/init.wls#L175 or similar places if you check out other branches.
+[init.wls#L188](https://github.com/kenkangxgwe/lsp-wl/blob/4d2d5a702568a0b5c2327b1e726d6e05fe95f59d/init.wls#L188) or the similar place if you check out another branch.
 It reads:
 ``` mathematica
     loglevel = ArgumentValue["--log"|"-l", Alternatives @@ LoggingLevels]
         // Replace[_Missing -> "debug"];
 ```
 You can see the logging message in the output console of the editor. You may also dump it to a file.
-Uncomment https://github.com/kenkangxgwe/lsp-wl/blob/master/init.wls#L181 or places similar in other branches,
+Uncomment [init.wls#L194](https://github.com/kenkangxgwe/lsp-wl/blob/4d2d5a702568a0b5c2327b1e726d6e05fe95f59d/init.wls#L194) or the similar place in another branch,
 so it reads:
 ``` mathematica
     logstreams = {
