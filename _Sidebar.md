@@ -6,7 +6,7 @@
   - [Enable Logging](#enable-logging)
   - [Dependency Issue](#dependency-issue)
   - [Working with Mathematica 12.3](#working-with-mathematica-123)
-  - [Working with Mathematica 12.3](#working-with-wolfram-engine-123)
+  - [Working with Wolfram Engine 12.3](#working-with-wolfram-engine-123)
   - [Cannot start w/ Mathematica 11.2](#cannot-start-w-mathematica-112)
 - [Related Posts](#related-posts)
   - [中文](#中文)
