@@ -42,6 +42,7 @@ Mathematica 12.3 shipped with a new ZeroMQLink paclet version 1.2.0 which was fo
 ```mathematica
 PacletDisable["ZeroMQLink" -> "1.2.0"]
 PacletDisable["ZeroMQLink" -> "1.2.1"]
+PacletDisable["ZeroMQLink" -> "1.2.2"]
 ```
 
 * If your version is less than 12.3, then you are good to go.  
