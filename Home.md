@@ -55,8 +55,10 @@ The TCP connection issue should be resolved. I will keep updating the tips here 
 
 ## Working with Wolfram Engine 12.3
 
-Wolfram Engine 12.3.0 somehow does not come with the symbol usages. Thus all the hovering and completion documentation will be empty at the moment. As a workaround, you can copy an existing `Usage.m` file from Mathematica or another version of Wolfram Engine.
-The path is `$InstallationDirectory\SystemFiles\Kernel\TextResources\$Language\Usage.m`.
+Please go to the [Wolfram Engine download page](https://www.wolfram.com/engine/) to reinstall the latest version. It should already be fixed officially.
+
+~Wolfram Engine 12.3.0 somehow does not come with the symbol usages. Thus all the hovering and completion documentation will be empty at the moment. As a workaround, you can copy an existing `Usage.m` file from Mathematica or another version of Wolfram Engine.
+The path is `$InstallationDirectory\SystemFiles\Kernel\TextResources\$Language\Usage.m`.~
 
 ## Enable Logging
 
