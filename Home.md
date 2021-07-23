@@ -33,6 +33,26 @@ Use [coc.nvim](https://github.com/neoclide/coc.nvim) together with [coc-lsp-wl](
 
 # Troubleshooting
 
+## Enable Logging
+
+To reveal the internal debug and kernel message, change `info` to `debug` at 
+[init.wls#L188](https://github.com/kenkangxgwe/lsp-wl/blob/4d2d5a702568a0b5c2327b1e726d6e05fe95f59d/init.wls#L188) or the similar place if you check out another branch.
+It reads:
+``` mathematica
+    loglevel = ArgumentValue["--log"|"-l", Alternatives @@ LoggingLevels]
+        // Replace[_Missing -> "debug"];
+```
+You can see the logging message in the output console of the editor. You may also dump it to a file.
+Uncomment [init.wls#L194](https://github.com/kenkangxgwe/lsp-wl/blob/4d2d5a702568a0b5c2327b1e726d6e05fe95f59d/init.wls#L194) or the similar place in another branch,
+so it reads:
+``` mathematica
+    logstreams = {
+        OpenWrite[WolframLanguageServer`RootDirectory <> "wlserver.log"],
+        First @ Streams["stderr"]
+    };
+```
+It will be saved to `path/to/lsp-wl/wlserver.log`.
+
 ## Working with Mathematica 12.3
 
 Mathematica 12.3 shipped with a new ZeroMQLink paclet version 1.2.0 which was found to have issues with TCP connections. WRI soon updated a new version
@@ -53,32 +73,10 @@ PacletInstall["ZeroMQLink" -> "1.1.22", ForceVersionInstall -> True]
 
 The TCP connection issue should be resolved. I will keep updating the tips here if there's a newer working version available, so Please remember to come back occasionally.
 
-## Working with Wolfram Engine 12.3
+## Working with Wolfram Engine 12.3.x
 
-Please go to the [Wolfram Engine download page](https://www.wolfram.com/engine/) to reinstall the latest version. It should already be fixed officially.
-
-~Wolfram Engine 12.3.0 somehow does not come with the symbol usages. Thus all the hovering and completion documentation will be empty at the moment. As a workaround, you can copy an existing `Usage.m` file from Mathematica or another version of Wolfram Engine.
-The path is `$InstallationDirectory\SystemFiles\Kernel\TextResources\$Language\Usage.m`.~
-
-## Enable Logging
-
-To reveal the internal debug and kernel message, change `info` to `debug` at 
-[init.wls#L188](https://github.com/kenkangxgwe/lsp-wl/blob/4d2d5a702568a0b5c2327b1e726d6e05fe95f59d/init.wls#L188) or the similar place if you check out another branch.
-It reads:
-``` mathematica
-    loglevel = ArgumentValue["--log"|"-l", Alternatives @@ LoggingLevels]
-        // Replace[_Missing -> "debug"];
-```
-You can see the logging message in the output console of the editor. You may also dump it to a file.
-Uncomment [init.wls#L194](https://github.com/kenkangxgwe/lsp-wl/blob/4d2d5a702568a0b5c2327b1e726d6e05fe95f59d/init.wls#L194) or the similar place in another branch,
-so it reads:
-``` mathematica
-    logstreams = {
-        OpenWrite[WolframLanguageServer`RootDirectory <> "wlserver.log"],
-        First @ Streams["stderr"]
-    };
-```
-It will be saved to `path/to/lsp-wl/wlserver.log`.
+Some versions of Wolfram Engine 12.3.x do not come with symbol usages. Thus all the hovering and completion documentation will be empty at the moment. As a workaround, you can copy an existing `Usage.m` file from Mathematica or another version of Wolfram Engine.
+The path is `$InstallationDirectory\SystemFiles\Kernel\TextResources\$Language\Usage.m`.
 
 ## Cannot start w/ Mathematica 11.2
 
