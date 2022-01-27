@@ -53,29 +53,22 @@ so it reads:
 ```
 It will be saved to `path/to/lsp-wl/wlserver.log`.
 
-## Working with Mathematica 12.3
+## Working with Mathematica 12.3/13.0
 
-Mathematica 12.3 shipped with a new ZeroMQLink paclet version 1.2.0 which was found to have issues with TCP connections. WRI soon updated a new version
- (1.2.1) through their paclet server. Unfortunately, it doesn't resolve the issue correctly and what is worse, since it is posted to the public server, all previous Mathematica versions start to auto-update themselves to this 1.2.1 version. So what I suggested you to do as a temporary workaround is:
+Mathematica 12.3 & 13.0 are shipped with a new ZeroMQLink paclet version 1.2.0 which was found to have issues with TCP connections. 
 
-* Disable the auto-updated paclet, if it already exists for your version
+Please manually upgrade the ZeroMQLink paclet to version 1.2.6 or later:
+
 ```mathematica
-PacletDisable["ZeroMQLink" -> "1.2.0"]
-PacletDisable["ZeroMQLink" -> "1.2.1"]
-PacletDisable["ZeroMQLink" -> "1.2.2"]
+PacletInstall["ZeroMQLink"]
 ```
 
-* If your version is less than 12.3, then you are good to go.  
-If you are on 12.3, install the old stable version for ZeroMQLink (version 1.1.22) from the official paclet server.
-```mathematica
-PacletInstall["ZeroMQLink" -> "1.1.22", ForceVersionInstall -> True]
-```
+## Working with Wolfram Engine
 
-The TCP connection issue should be resolved. I will keep updating the tips here if there's a newer working version available, so Please remember to come back occasionally.
+Some versions of Wolfram Engine do not come with symbol usages. Thus all the hovering and completion documentation will be empty with that particular version.
 
-## Working with Wolfram Engine 12.3.x
+As a workaround, you can copy an existing `Usage.m` file from Mathematica or another version of Wolfram Engine.
 
-Some versions of Wolfram Engine 12.3.x do not come with symbol usages. Thus all the hovering and completion documentation will be empty at the moment. As a workaround, you can copy an existing `Usage.m` file from Mathematica or another version of Wolfram Engine.
 The path is `$InstallationDirectory\SystemFiles\Kernel\TextResources\$Language\Usage.m`.
 
 ## Cannot start w/ Mathematica 11.2
