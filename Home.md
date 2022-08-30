@@ -6,7 +6,9 @@ Get the Extension from [Visual Studio Marketplace](https://marketplace.visualstu
 
 ## GNU Emacs
 
-Tested under Linux. Not work for Windows, because it seems that `lsp-mode` doesn't support socket for Windows.
+Tested under Linux.
+Not working for Windows, since sockets are not supported.
+See [Windows](#windows).
 
 ``` elisp
 (add-to-list 'lsp-language-id-configuration '(wolfram-mode . "Mathematica"))
@@ -25,6 +27,27 @@ Tested under Linux. Not work for Windows, because it seems that `lsp-mode` doesn
                   :major-modes '(wolfram-mode)
                   :server-id 'lsp-wl
                   ))
+```
+
+### Windows
+
+For windows, emacs does not support socket communications.
+We can write a small script (in whatever language that supports stdio and TCP) to bridge between stdio and socket.
+An example js script can be found here: https://gist.github.com/kenkangxgwe/67e7a830848650bf88bbc36f8d3e2af5.
+
+Then the emacs config becomes:
+``` elisp
+(add-to-list 'lsp-language-id-configuration '(wolfram-mode . "Mathematica"))
+
+(lsp-register-client
+ (make-lsp-client :language-id 'wolfram
+                  :new-connection (lsp-stdio-connection
+                                   '("node"
+                                    "/path/to/lsp-wl-stdio-bridge.js"))
+                  :activation-fn (lsp-activate-on "Mathematica")
+                  :major-modes '(wolfram-mode)
+                  :server-id 'lsp-wl
+                  )) 
 ```
 
 ## (Neo)vim
