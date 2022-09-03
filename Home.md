@@ -6,6 +6,8 @@ Get the Extension from [Visual Studio Marketplace](https://marketplace.visualstu
 
 ## GNU Emacs
 
+### lsp-mode
+
 Tested under Linux.
 Not working for Windows, since sockets are not supported.
 See [Windows](#windows).
@@ -29,7 +31,7 @@ See [Windows](#windows).
                   ))
 ```
 
-### Windows
+#### Windows
 
 For windows, emacs does not support socket communications.
 We can write a small script (in whatever language that supports stdio and TCP) to bridge between stdio and socket.
@@ -48,6 +50,20 @@ Then the emacs config becomes:
                   :major-modes '(wolfram-mode)
                   :server-id 'lsp-wl
                   )) 
+```
+
+### eglot
+
+`eglot` intentionally avoids pipe due to the same reason.
+Tested only on Linux, but it may work on Windows.
+
+``` elisp
+(let ((wlserver (expand-file-name "path/to/lsp-wl/init.wls")))
+  (when (and (file-exists-p wlserver) (executable-find "wolframscript"))
+    (with-eval-after-load 'eglot
+      (add-to-list 'eglot-server-programs
+                   `(wolfram-mode . ("wolframscript" "-f" ,wlserver
+                                     "--tcp-server" :autoport))))))
 ```
 
 ## (Neo)vim
