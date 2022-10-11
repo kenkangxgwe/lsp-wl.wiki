@@ -2,6 +2,8 @@
   - [Visual Studio Code](#visual-studio-code)
   - [GNU Emacs](#gnu-emacs)
   - [(Neo)vim](#neovim)
+- [FAQs](#faqs)
+  - [Syntax Highlight](#syntax-highlight)
 - [Troubleshooting](#troubleshooting)
   - [Enable Logging](#enable-logging)
   - [Working with Mathematica 12.3/13.0](#working-with-mathematica-123130)
