@@ -70,6 +70,16 @@ Tested only on Linux, but it may work on Windows.
 
 Use [coc.nvim](https://github.com/neoclide/coc.nvim) together with [coc-lsp-wl](https://github.com/voldikss/coc-lsp-wl).
 
+# FAQs
+
+## Syntax Highlight
+
+**Syntax highlight** is NOT provided since it is not a feature of LSP,
+but there are already some good enough extensions written [by Flip
+Phillips](https://marketplace.visualstudio.com/items?itemName=flipphillips.wolfram-language)
+and
+[by shigma](https://marketplace.visualstudio.com/items?itemName=shigma.vscode-wl).
+
 # Troubleshooting
 
 ## Enable Logging
